@@ -56,6 +56,12 @@
       margin-bottom: 48px;
     }
 
+    @media (max-width: 680px) {
+      .hero { padding: 36px 0 32px; margin-bottom: 32px; }
+      .section { margin-bottom: 32px; }
+      .page-footer { padding: 24px 0; }
+    }
+
     .hero-inner {
       max-width: 900px;
       margin: 0 auto;
@@ -103,6 +109,7 @@
       color: var(--fg-muted);
       font-size: 0.875rem;
       text-decoration: none;
+      overflow-wrap: anywhere;
     }
 
     .contact-item:hover { color: var(--accent); }
@@ -125,8 +132,27 @@
       padding-bottom: 80px;
     }
 
+    @media (max-width: 800px) {
+      .main-layout { grid-template-columns: 180px 1fr; gap: 32px; }
+    }
+
     @media (max-width: 680px) {
-      .main-layout { grid-template-columns: 1fr; gap: 32px; }
+      .main-layout { grid-template-columns: 1fr; gap: 0; }
+      .sidebar {
+        position: static;
+        order: 2;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px 32px;
+        padding-top: 40px;
+        margin-top: 40px;
+        border-top: 1px solid var(--border);
+      }
+      main { order: 1; }
+      .sidebar-section { margin-bottom: 0; }
+      /* Skills spans both columns; Education spans both columns */
+      .sidebar-section:first-child,
+      .sidebar-section:last-child { grid-column: 1 / -1; }
     }
 
     /* ─── Sidebar ─── */
