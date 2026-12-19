@@ -7,23 +7,23 @@
   --fg: #0C0E1A;
   --fg-muted: #5C6080;
   --fg-subtle: #9499B4;
-  --accent: #2D55E0;
-  --accent-bg: #EEF2FF;
+  --accent: #C41C1C;
+  --accent-bg: #FFF0F0;
   --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0C0E1A;
-    --surface: #141726;
-    --surface-raised: #1C2035;
-    --border: #262B45;
-    --fg: #E8EBF8;
-    --fg-muted: #8A91B4;
-    --fg-subtle: #555C80;
-    --accent: #5C81FF;
-    --accent-bg: #1A2042;
+    --bg: #0E0E0E;
+    --surface: #161616;
+    --surface-raised: #1E1E1E;
+    --border: #2E2E2E;
+    --fg: #EBEBEB;
+    --fg-muted: #A0A0A0;
+    --fg-subtle: #606060;
+    --accent: #E03535;
+    --accent-bg: #1E0C0C;
     color-scheme: dark;
   }
 }
@@ -50,7 +50,22 @@ body {
 .hero-inner {
   max-width: 900px;
   margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
 }
+
+.hero-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 35% 40%;
+  flex-shrink: 0;
+  border: 2px solid var(--border);
+}
+
+.hero-text { flex: 1; min-width: 0; }
 
 .hero-name {
   font-family: var(--font-display);
