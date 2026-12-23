@@ -23,14 +23,14 @@
     { "name": "API Design",        "level": 5 },
     { "name": "Database",          "level": 4 },
     { "name": "Auth & Security",   "level": 4 },
-    { "name": "Docker / AWS",      "level": 4 },
+    { "name": "Docker / AWS",      "level": 3 },
     { "name": "Testing",           "level": 4 },
     { "name": "Git / CI/CD",       "level": 5 }
   ],
   "traits": [
-    "Adaptability",
-    "Creative Thinking",
-    "Team Player"
+    "Quality-driven",
+    "Collaborative",
+    "Versatile"
   ],
   "languages": [
     { "name": "Italian", "level": 5 },
@@ -42,16 +42,11 @@
       "degree": "B.Sc. Computer Engineering",
       "school": "Polytechnic Institute of Milan",
       "years": "2010 – 2013"
-    },
-    {
-      "degree": "H.S. Technological Science",
-      "school": "Majorana High School, Cesano Maderno",
-      "years": "2005 – 2010"
     }
   ],
   "about": [
-    "Full Stack Developer with a strong focus on React and Node.js, specialized in building scalable web applications in complex, distributed environments.",
-    "Experienced in both frontend and backend development - from crafting dynamic user interfaces to designing robust APIs and microservices. Driven by a passion for clean, maintainable code and a proven ability to deliver under pressure, adapting to fast-changing team dynamics."
+    "Full Stack Developer with 9+ years of experience building production-grade web applications, currently working as a consultant at Thoughtworks on a large-scale replatforming from a Hybris monolith to a microservices architecture for a global luxury fashion brand.",
+    "Proficient across the full stack - React and Next.js on the frontend, Node.js and Fastify on the backend - with a strong focus on TypeScript, testing, and code quality. Comfortable navigating high-churn team environments and experienced in onboarding and knowledge transfer. Interested in distributed systems, consulting, and building things that last."
   ],
   "experience": [
     {
@@ -61,24 +56,25 @@
       "dateEnd": "Present",
       "location": "Milan, Italy · Hybrid",
       "bullets": [
-        "Leading full-stack development of the checkout page service as part of a large-scale replatforming from a Hybris monolith to a microservices architecture, for a global luxury fashion brand.",
-        "Delivered the first production release and A/B test on schedule, maintaining continuity despite 8+ team member changes in a 10-person team.",
-        "Implemented EDD range logic, SonarQube code quality pipelines with Slack integration, and contributed to CI/CD workflows via GitHub Actions.",
-        "Supported onboarding of new team members and knowledge transfer to adjacent engineering teams."
+        "Leading full-stack development of the checkout and payments services as part of a large-scale replatforming from a Hybris monolith to a microservices architecture, for a global luxury fashion brand.",
+        "Delivered end-to-end integrations of Apple Pay, Affirm, and PayPal Express; led the production migration to a new PSP; maintained delivery continuity despite 8+ team member changes in a 10-person team.",
+        "Led a POC that unblocked development by migrating from Adyen's DropIn to Web Components, inverting payment flow initiation and enabling a scalable, extensible multi-payment-method architecture.",
+        "Expanded into leadership: facilitating Agile ceremonies and sprint planning, mentoring a new team member, anchoring the onboarding of an adjacent team, and acting as technical reference for external stakeholders and product management.",
+        "Drove quality initiatives: acceptance testing on the payments widget, Datadog observability dashboards and alerts, CI/CD pipeline overhaul, and early adoption of agentic engineering practices."
       ],
-      "tech": ["Next.js", "React", "TypeScript", "Sass", "Fastify", "Node.js", "Zod", "GitHub Actions"]
+      "tech": ["Next.js", "React", "TypeScript", "Sass", "Fastify", "Node.js", "Zod", "GitHub Actions", "Adyen", "Datadog"]
     },
     {
       "role": "Full Stack Engineer",
-      "company": "CITEL SpA · BDS S.p.A.",
+      "company": "BDS S.p.A. (formerly CITEL SpA)",
       "dateStart": "Sep 2017",
       "dateEnd": "Jun 2025",
       "location": "Milan, Italy · Hybrid",
       "bullets": [
-        "Built and maintained full stack web applications using React, Node.js, TypeScript and JavaScript across 7+ years in various roles.",
+        "Designed and implemented full-stack features end-to-end across multiple domains including map management tools and IoT configuration interfaces, owning both API design and UI integration.",
         "Developed a full stack map editor used by 50 users to manage over 15,000 maps across Italy (Poste Italiane project).",
         "Developed IoT controller configuration interfaces and managed frontend-backend communication and API integration.",
-        "Grew from intern to full stack engineer, taking on increasing ownership of features and architecture decisions."
+        "Advanced from intern to senior full-stack engineer, progressively owning architectural decisions and independently delivering complete features across frontend and backend."
       ],
       "tech": ["React", "Node.js", "TypeScript", "PostgreSQL", "SVG", "REST APIs"]
     }
@@ -88,7 +84,7 @@
       "name": "UNFC",
       "url": "https://ufnc.xyz",
       "urlDisplay": "ufnc.xyz",
-      "desc": "Led end-to-end development of a web application handling both frontend and backend. Implemented API design, database optimization, and full stack architecture, gaining hands-on experience in building and deploying scalable web applications.",
+      "desc": "Built and deployed a full-stack web application from scratch, owning the entire lifecycle — from API design and database optimization to frontend architecture and production deployment.",
       "tech": ["Next.js", "React", "TypeScript", "Node.js", "PostgreSQL"]
     },
     {
