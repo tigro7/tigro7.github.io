@@ -16,7 +16,7 @@
     <div class="hero-text">
     <h1 class="hero-name">Alberto<br><span>Tiribelli</span></h1>
     <p class="hero-title">Full Stack Developer · Node.js / React</p>
-    <p class="hero-quote">"Simplicity is the ultimate sophistication."</p>
+    <p class="hero-quote">"The only way to become great is to be fearless and try."</p>
     <nav class="hero-contact" aria-label="Contact">
       <span class="contact-item">
         <svg class="contact-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="3" width="14" height="10" rx="2"/><path d="M1 5l7 5 7-5"/></svg>
@@ -94,13 +94,13 @@
       <h2 class="section-title" id="about-title">About</h2>
       <div class="about-text">
         <p>Full Stack Developer with a strong focus on React and Node.js, specialized in building scalable web applications in complex, distributed environments.</p>
-        <p>Experienced in both frontend and backend development = from crafting dynamic user interfaces to designing robust APIs and microservices. Driven by a passion for clean, maintainable code and a proven ability to deliver under pressure, adapting to fast-changing team dynamics.</p>
+        <p>Experienced in both frontend and backend development — from crafting dynamic user interfaces to designing robust APIs and microservices. Driven by a passion for clean, maintainable code and a proven ability to deliver under pressure, adapting to fast-changing team dynamics.</p>
       </div>
     </section>
 
     <section class="section" aria-labelledby="exp-title">
       <h2 class="section-title" id="exp-title">Experience</h2>
-
+      
       <div class="exp-item">
         <div class="exp-role">Full Stack Engineer</div>
         <div class="exp-company">Thoughtworks</div>
@@ -152,7 +152,7 @@
 
     <section class="section" aria-labelledby="projects-title">
       <h2 class="section-title" id="projects-title">Projects</h2>
-
+      
       <div class="project-item">
         <div class="project-header">
           <span class="project-name">UNFC</span>
@@ -189,6 +189,7 @@
 
     <section class="section" aria-labelledby="cert-title">
       <h2 class="section-title" id="cert-title">Certifications</h2>
+      
       <div class="cert-item">
         <div class="cert-badge">🏅</div>
         <div>
@@ -203,6 +204,186 @@
 <footer class="page-footer">
   Alberto Tiribelli · Full Stack Developer · Monza and Brianza, Italy
 </footer>
+
+<script>
+if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+  const btn = document.createElement('button');
+  btn.id = 'update-resume-btn';
+  btn.textContent = '✦ Update Resume';
+  btn.setAttribute('aria-label', 'Open resume update panel');
+  document.body.appendChild(btn);
+
+  const overlay = document.createElement('div');
+  overlay.id = 'update-overlay';
+  overlay.innerHTML = `
+    <div id="update-panel">
+      <div id="update-header">
+        <h2>✦ Update Resume</h2>
+        <button id="update-close" aria-label="Close">✕</button>
+      </div>
+      <div id="update-status">Reading notes and calling Claude...</div>
+      <div id="update-changes" hidden></div>
+      <div id="update-actions" hidden>
+        <button id="update-apply">Apply Selected</button>
+        <button id="update-cancel">Cancel</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #update-resume-btn {
+      position: fixed; bottom: 24px; right: 24px; z-index: 9000;
+      background: var(--accent); color: #fff; border: none;
+      padding: 10px 18px; border-radius: 6px; font-family: var(--font-display);
+      font-size: 0.85rem; font-weight: 600; cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      transition: opacity 0.15s;
+    }
+    #update-resume-btn:hover { opacity: 0.85; }
+    #update-overlay {
+      position: fixed; inset: 0; z-index: 9001;
+      background: rgba(0,0,0,0.5); display: none;
+      align-items: center; justify-content: center;
+    }
+    #update-overlay.open { display: flex; }
+    #update-panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 28px; width: min(640px, 90vw);
+      max-height: 80vh; overflow-y: auto;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+    }
+    #update-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    #update-header h2 {
+      font-family: var(--font-display); font-size: 1.1rem;
+      font-weight: 600; color: var(--fg); margin: 0;
+    }
+    #update-close {
+      background: none; border: none; font-size: 1.1rem;
+      color: var(--fg-muted); cursor: pointer; padding: 4px 8px;
+    }
+    #update-status { color: var(--fg-muted); font-size: 0.9rem; }
+    .change-item {
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 14px; margin-bottom: 10px;
+      display: flex; gap: 12px; align-items: flex-start;
+    }
+    .change-item.approved { border-color: var(--accent); }
+    .change-item input[type=checkbox] { margin-top: 3px; flex-shrink: 0; accent-color: var(--accent); }
+    .change-label { font-size: 0.875rem; color: var(--fg-muted); line-height: 1.5; }
+    .change-label strong { color: var(--fg); display: block; margin-bottom: 4px; }
+    #update-actions { display: flex; gap: 10px; margin-top: 20px; }
+    #update-apply {
+      background: var(--accent); color: #fff; border: none;
+      padding: 9px 20px; border-radius: 6px; font-family: var(--font-display);
+      font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    }
+    #update-cancel {
+      background: none; border: 1px solid var(--border); color: var(--fg-muted);
+      padding: 9px 20px; border-radius: 6px; font-family: var(--font-display);
+      font-size: 0.85rem; cursor: pointer;
+    }
+  `;
+  document.head.appendChild(style);
+
+  btn.addEventListener('click', async () => {
+    overlay.classList.add('open');
+    document.getElementById('update-status').textContent = 'Reading notes and calling Claude…';
+    document.getElementById('update-changes').hidden = true;
+    document.getElementById('update-actions').hidden = true;
+
+    try {
+      const res = await fetch('/api/suggest', { method: 'POST' });
+      if (!res.ok) {
+        const err = await res.text();
+        document.getElementById('update-status').textContent = 'Error: ' + err;
+        return;
+      }
+      const { changes, notesRange } = await res.json();
+
+      if (!changes || changes.length === 0) {
+        document.getElementById('update-status').textContent =
+          'No resume-worthy updates found in notes' + (notesRange ? ' (' + notesRange + ')' : '') + '.';
+        return;
+      }
+
+      document.getElementById('update-status').textContent =
+        'Found ' + changes.length + ' suggested update' + (changes.length > 1 ? 's' : '') +
+        (notesRange ? ' from ' + notesRange : '') + '. Review and approve:';
+
+      const container = document.getElementById('update-changes');
+      container.innerHTML = '';
+      changes.forEach((change, i) => {
+        const item = document.createElement('label');
+        item.className = 'change-item';
+        item.innerHTML = `
+          <input type="checkbox" checked data-index="${i}">
+          <div class="change-label">
+            <strong>${change.section}: ${change.action}</strong>
+            ${change.description}
+          </div>
+        `;
+        item.querySelector('input').addEventListener('change', e => {
+          item.classList.toggle('approved', e.target.checked);
+        });
+        item.classList.add('approved');
+        container.appendChild(item);
+      });
+
+      container.hidden = false;
+      document.getElementById('update-actions').hidden = false;
+
+      window._pendingChanges = changes;
+    } catch (e) {
+      document.getElementById('update-status').textContent = 'Error: ' + e.message;
+    }
+  });
+
+  document.getElementById('update-close').addEventListener('click', () => {
+    overlay.classList.remove('open');
+  });
+  document.getElementById('update-cancel').addEventListener('click', () => {
+    overlay.classList.remove('open');
+  });
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) overlay.classList.remove('open');
+  });
+
+  document.getElementById('update-apply').addEventListener('click', async () => {
+    const checkboxes = document.querySelectorAll('#update-changes input[type=checkbox]');
+    const approved = Array.from(checkboxes)
+      .filter(cb => cb.checked)
+      .map(cb => window._pendingChanges[+cb.dataset.index]);
+
+    if (!approved.length) return;
+
+    document.getElementById('update-status').textContent = 'Applying changes and rebuilding…';
+    document.getElementById('update-changes').hidden = true;
+    document.getElementById('update-actions').hidden = true;
+
+    try {
+      const res = await fetch('/api/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ changes: approved })
+      });
+      if (!res.ok) {
+        const err = await res.text();
+        document.getElementById('update-status').textContent = 'Error applying: ' + err;
+        return;
+      }
+      overlay.classList.remove('open');
+      window.location.reload();
+    } catch (e) {
+      document.getElementById('update-status').textContent = 'Error: ' + e.message;
+    }
+  });
+}
+</script>
 
 </body>
 </html>

@@ -1,0 +1,16 @@
+{
+  "name": "tigro7-resume",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "build:watch": "node --watch scripts/build.js",
+    "dev":   "node scripts/server.js",
+    "pdf":   "node scripts/pdf.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.37.0",
+    "express": "^4.21.0",
+    "puppeteer": "^23.0.0"
+  }
+}
